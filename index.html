@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Python Theory Quiz — Unidad 3 y 4</title>
+  <style>
+    :root{
+      --bg1:#e6f0ff;
+      --bg2:#eef6ff;
+      --card:#ffffff;
+      --accent-1:#2b6cb0;
+      --accent-2:#4da0ff;
+      --muted:#5b6b80;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(120deg,var(--bg1),var(--bg2));
+      color:#12202b; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      padding:40px 20px;
+    }
+    .container{max-width:900px;margin:0 auto}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));display:grid;place-items:center;color:white;font-weight:700;font-size:20px;box-shadow:0 6px 18px rgba(43,108,176,.18)}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+    .btn{background:var(--card);border:1px solid rgba(11,35,56,.06);padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;border:none}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.9));padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(19,47,76,.06);margin-bottom:14px;border:1px solid rgba(11,35,56,.03)}
+    .q-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .q-title{font-weight:700;margin:0}
+    .meta{color:var(--muted);font-size:13px}
+    .options{margin-top:10px;display:grid;gap:8px}
+    .option{padding:10px;border-radius:8px;border:1px solid rgba(10,40,70,.06);background:rgba(250,250,255,0.6)}
+    .option.correct{outline:2px solid rgba(77,160,255,.25);background:linear-gradient(90deg, rgba(77,160,255,0.06), transparent)}
+    .explanation{margin-top:10px;padding:12px;border-radius:8px;background:var(--glass);border:1px solid rgba(11,35,56,.04);color:var(--muted);font-size:14px}
+    .tog{background:none;border:none;color:var(--accent-1);cursor:pointer;font-weight:700}
+
+    footer{margin-top:28px;color:var(--muted);font-size:13px}
+    @media (max-width:640px){body{padding:20px} .logo{width:52px;height:52px} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">PY</div>
+      <div>
+        <h1>Python Theory Quiz — Unidad 3 y 4</h1>
+        <p class="lead">Cuestionario con preguntas, respuestas y explicaciones. Haz click en "Mostrar respuestas" para revisar las soluciones.</p>
+      </div>
+    </header>
+
+    <div class="controls">
+      <button id="showAll" class="btn primary">Mostrar respuestas</button>
+      <button id="hideAll" class="btn">Ocultar respuestas</button>
+      <button id="expandAll" class="btn">Mostrar explicaciones</button>
+      <button id="collapseAll" class="btn">Ocultar explicaciones</button>
+      <button id="downloadMd" class="btn">Descargar .md</button>
+    </div>
+
+    <main id="quiz"></main>
+
+    <footer>
+      <div>Archivo generado para repaso. Estética en tonos azules, diseño responsivo y minimalista.</div>
+    </footer>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id:1, type:'mcq', q:'¿Qué función de Python permite verificar si un carácter es un dígito numérico?',
+        options:['isalpha()','isdigit()','isupper()','isnumeric()'],
+        answer:1, explanation:'`isdigit()` retorna true si todos los caracteres son dígitos; es útil para extraer números de texto.'
+      },
+      {id:2,type:'mcq',q:'¿Qué función permite identificar si un carácter está en mayúscula?',options:['isupper()','upper()','islower()','capitalize()'],answer:0,explanation:'`isupper()` determina si una letra está en mayúscula.'},
+      {id:3,type:'mcq',q:'Una variable declarada dentro de una función es de tipo:',options:['Global','Dinámica','Local','Permanente'],answer:2,explanation:'Las variables dentro de una función son locales al ámbito de esa función.'},
+      {id:4,type:'mcq',q:'Si una variable global y una local tienen el mismo nombre, ¿cuál tiene prioridad dentro de la función?',options:['Global','Local','La primera declarada','Ninguna'],answer:1,explanation:'El intérprete busca primero en el ámbito local.'},
+      {id:5,type:'mcq',q:'¿Qué ocurre si se intenta leer una variable local antes de asignarle un valor?',options:['Se asigna None','UnboundLocalError','Se usa el valor global','Se omite la línea'],answer:1,explanation:'Se lanza `UnboundLocalError` porque la variable local no tiene valor aún.'},
+      {id:6,type:'mcq',q:'¿Cuándo se crean y destruyen las variables locales?',options:['Al iniciar el programa','Al inicio del archivo','Al entrar y salir de la función','Son permanentes'],answer:2,explanation:'Las variables locales existen durante la ejecución de la función.'},
+      {id:7,type:'mcq',q:'¿Qué ventaja ofrece el uso de funciones en un programa?',options:['Hace el programa más lento','Evita duplicar código y mejora la legibilidad','Ocupa más memoria','Hace el programa más corto pero menos entendible'],answer:1,explanation:'Permiten reutilizar lógica y mantener el código modular.'},
+      {id:8,type:'mcq',q:'Un algoritmo de búsqueda exhaustiva se caracteriza por:',options:['Buscar al azar','Evaluar todas las soluciones','Usar derivadas','Requiere ML'],answer:1,explanation:'Evalúa todas las posibilidades; es exacto pero costoso.'},
+      {id:9,type:'tf',q:'¿Un algoritmo aproximado puede encontrar la respuesta exacta?',options:['Verdadero','Falso'],answer:0,explanation:'Aunque busca soluciones cercanas, puede coincidir ocasionalmente con la exacta.'},
+      {id:10,type:'mcq',q:'Aumentar el paso en un algoritmo numérico provoca:',options:['Mayor velocidad y menor precisión','Menor velocidad y mayor precisión','Igual velocidad','Sin efecto'],answer:0,explanation:'Reducir iteraciones aumenta velocidad pero puede sacrificar precisión.'},
+      {id:11,type:'mcq',q:'¿Por qué Newton-Raphson es más rápido que búsqueda exhaustiva?',options:['Usa menos memoria','Adivina la solución','Converge usando derivadas','Evalúa menos funciones al azar'],answer:2,explanation:'Utiliza derivadas para aproximarse rápidamente a la raíz.'},
+      {id:12,type:'mcq',q:'Python es un lenguaje:',options:['Compilado y de bajo nivel','Interpretado y de alto nivel','Binario y estático','Ensamblador'],answer:1,explanation:'Es interpretado y abstrae detalles de bajo nivel.'},
+      {id:13,type:'mcq',q:'En un ámbito local, se puede acceder a variables de:',options:['Cualquier ámbito','Solo del mismo nivel','El mismo y superiores','Ninguno'],answer:2,explanation:'Se pueden leer variables globales; para modificarlas se necesita `global`.'},
+      {id:14,type:'tf',q:'Un algoritmo A es más rápido que B si ejecuta menos instrucciones (asumiendo igual tiempo por instrucción).',options:['Verdadero','Falso'],answer:0,explanation:'La cantidad de instrucciones influye directamente en el tiempo de ejecución si son homogéneas.'},
+      {id:15,type:'mcq',q:'En un programa sin funciones, las variables son:',options:['Locales','Globales','Temporales','Inaccesibles'],answer:1,explanation:'Sin funciones no hay ámbitos locales; las variables son globales.'}
+    ];
+
+    const quizEl = document.getElementById('quiz');
+
+    function render(){
+      quizEl.innerHTML = '';
+      questions.forEach((s, idx)=>{
+        const card = document.createElement('article'); card.className='card';
+        const head = document.createElement('div'); head.className='q-head';
+        const title = document.createElement('h3'); title.className='q-title'; title.textContent = (idx+1)+'. '+s.q;
+        const meta = document.createElement('div'); meta.className='meta'; meta.textContent = s.type==='tf' ? 'Verdadero / Falso' : 'Opción múltiple';
+        head.appendChild(title); head.appendChild(meta);
+        card.appendChild(head);
+
+        const opts = document.createElement('div'); opts.className='options';
+        s.options.forEach((opt,i)=>{
+          const d = document.createElement('div'); d.className='option'; d.textContent = String.fromCharCode(97+i)+') '+opt;
+          if(i===s.answer) d.dataset.correct = '1';
+          opts.appendChild(d);
+        });
+        card.appendChild(opts);
+
+        const controls = document.createElement('div'); controls.style.marginTop='10px';
+        const btnShow = document.createElement('button'); btnShow.className='tog'; btnShow.textContent='Mostrar respuesta';
+        const btnExplain = document.createElement('button'); btnExplain.className='tog'; btnExplain.textContent='Mostrar explicación'; btnExplain.style.marginLeft='12px';
+        controls.appendChild(btnShow); controls.appendChild(btnExplain);
+        card.appendChild(controls);
+
+        const ansBox = document.createElement('div'); ansBox.className='explanation'; ansBox.style.display='none'; ansBox.innerHTML = '<strong>Respuesta:</strong> '+ (typeof s.answer==='number' ? String.fromCharCode(97+s.answer) : '') +'<br><br>' + s.explanation;
+        card.appendChild(ansBox);
+
+        btnShow.addEventListener('click', ()=>{
+          // reveal correct option highlight
+          opts.querySelectorAll('.option').forEach(o=>{
+            o.classList.remove('correct');
+            if(o.dataset.correct) o.classList.add('correct');
+          });
+        });
+        btnExplain.addEventListener('click', ()=>{
+          ansBox.style.display = ansBox.style.display === 'none' ? 'block' : 'none';
+        });
+
+        quizEl.appendChild(card);
+      });
+    }
+
+    render();
+
+    document.getElementById('showAll').addEventListener('click', ()=>{
+      document.querySelectorAll('.option').forEach(o=>{ if(o.dataset.correct) o.classList.add('correct') });
+    });
+    document.getElementById('hideAll').addEventListener('click', ()=>{
+      document.querySelectorAll('.option').forEach(o=> o.classList.remove('correct'));
+    });
+    document.getElementById('expandAll').addEventListener('click', ()=>{
+      document.querySelectorAll('.explanation').forEach(e=> e.style.display='block');
+    });
+    document.getElementById('collapseAll').addEventListener('click', ()=>{
+      document.querySelectorAll('.explanation').forEach(e=> e.style.display='none');
+    });
+
+    // download md
+    document.getElementById('downloadMd').addEventListener('click', ()=>{
+      const lines = ['# Python Theory Quiz — Unidad 3 y 4',''];
+      questions.forEach((q,i)=>{
+        lines.push((i+1)+'. '+q.q);
+        q.options.forEach((opt,j)=> lines.push('   - '+String.fromCharCode(97+j)+') '+opt));
+        lines.push('\n**Respuesta:** '+ (typeof q.answer==='number' ? String.fromCharCode(97+q.answer) : q.answer));
+        lines.push('**Explicación:** '+q.explanation);
+        lines.push('');
+      });
+      const blob = new Blob([lines.join('\n')],{type:'text/markdown'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='python_theory_quiz.md'; a.click(); URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
